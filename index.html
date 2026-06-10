@@ -381,7 +381,13 @@ nav.scrolled{
 .feature h4{
   font-family:var(--serif);font-weight:700;font-size:1.18rem;margin:.85rem 0 .7rem;
 }
-.feature ul{list-style:none}
+.feature .desc{font-size:.88rem;line-height:1.75;margin-top:.2rem}
+.pkg-dark .feature .desc{color:var(--cream-60)}
+.pkg-cream .feature .desc{color:#4a443c}
+.feature .desc b,.feature li b{font-weight:600}
+.pkg-dark .feature .desc b,.pkg-dark .feature li b{color:var(--cream)}
+.pkg-cream .feature .desc b,.pkg-cream .feature li b{color:var(--noir)}
+.feature ul{list-style:none;margin-top:.8rem}
 .feature li{
   font-size:.88rem;line-height:1.65;padding-left:1.1rem;position:relative;margin-bottom:.5rem;
 }
@@ -390,36 +396,25 @@ nav.scrolled{
 .pkg-cream .feature li{color:#4a443c}
 .feature.span-2{grid-column:span 2}
 @media(max-width:640px){.feature.span-2{grid-column:span 1}}
+.feature-grid.two{grid-template-columns:1fr 1fr;max-width:920px;margin:0 auto}
+@media(max-width:640px){.feature-grid.two{grid-template-columns:1fr}}
 
-.not-included{
-  margin-top:1.6rem;border-radius:14px;padding:1.4rem 1.6rem;
-  font-size:.85rem;line-height:1.7;
-}
-.pkg-dark .not-included{border:1px dashed var(--cream-30);color:var(--cream-60)}
-.pkg-cream .not-included{border:1px dashed rgba(99,0,0,.45);color:#5a534a}
-.not-included b{
-  letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;font-weight:700;display:block;margin-bottom:.45rem;
-}
-.pkg-dark .not-included b{color:var(--cream)}
-.pkg-cream .not-included b{color:var(--dark-red)}
-
-.real-argument{
-  margin-top:2.2rem;border-radius:16px;padding:clamp(1.6rem,3.5vw,2.4rem);
-  display:flex;gap:1.4rem;align-items:flex-start;
+.plus-banner{
+  display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;
+  border-radius:16px;padding:1.5rem 1.8rem;margin-bottom:1.6rem;
   background:linear-gradient(135deg,var(--red),var(--dark-red));
-  color:var(--cream);box-shadow:0 22px 50px rgba(99,0,0,.4);
+  color:var(--cream);box-shadow:0 18px 44px rgba(99,0,0,.3);
 }
-.real-argument .ace{
-  font-family:var(--serif);font-weight:800;font-size:2.6rem;line-height:1;flex-shrink:0;
-  border:1px solid rgba(237,235,221,.5);border-radius:10px;padding:.55rem .8rem;
+.plus-banner .plus{
+  font-family:var(--serif);font-weight:800;font-size:2rem;line-height:1;flex-shrink:0;
+  border:1px solid rgba(237,235,221,.5);border-radius:10px;padding:.4rem .85rem;
 }
-.real-argument h5{
-  font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;font-weight:700;
-  color:rgba(237,235,221,.75);margin-bottom:.6rem;
+.plus-banner h4{font-family:var(--serif);font-weight:700;font-size:1.2rem;margin-bottom:.5rem}
+.plus-banner .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.plus-banner .chips span{
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  border:1px solid rgba(237,235,221,.45);border-radius:999px;padding:.4rem .85rem;
 }
-.real-argument p{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.55}
-.real-argument p b{font-style:normal;font-weight:700}
-@media(max-width:560px){.real-argument{flex-direction:column}}
 
 /* ---------- rules ---------- */
 .rules{
@@ -434,10 +429,9 @@ nav.scrolled{
 .rules h2 em{font-style:italic;font-weight:600;color:transparent;
   background:linear-gradient(100deg,#c8473f,var(--red));-webkit-background-clip:text;background-clip:text}
 .rules-grid{
-  max-width:1050px;margin:clamp(2.4rem,5vw,3.6rem) auto 0;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;text-align:left;
+  max-width:860px;margin:clamp(2.4rem,5vw,3.6rem) auto 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;text-align:left;
 }
-@media(max-width:920px){.rules-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.rules-grid{grid-template-columns:1fr}}
 .rule{
   background:rgba(237,235,221,.04);border:1px solid var(--cream-12);
@@ -453,19 +447,6 @@ nav.scrolled{
 }
 .rule p{font-size:.88rem;line-height:1.65;color:var(--cream-60)}
 .rule p b{color:var(--cream);font-weight:600}
-.rule-wild{
-  grid-column:span 3;display:flex;gap:1.3rem;align-items:center;
-  background:linear-gradient(135deg,rgba(129,1,0,.25),rgba(99,0,0,.15));
-  border:1px solid rgba(129,1,0,.6);
-}
-@media(max-width:920px){.rule-wild{grid-column:span 2}}
-@media(max-width:600px){.rule-wild{grid-column:span 1;flex-direction:column;align-items:flex-start}}
-.rule-wild .joker{
-  font-family:var(--serif);font-style:italic;font-weight:800;font-size:2rem;color:var(--cream);
-  border:1px solid rgba(237,235,221,.4);border-radius:10px;padding:.5rem .9rem;flex-shrink:0;
-}
-.rule-wild p{font-size:.95rem;color:var(--cream)}
-.rule-wild p b{color:#e9b3ad}
 
 /* ---------- CTA ---------- */
 .cta{
@@ -610,7 +591,7 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
         <div class="corner tl">01<small>♠</small></div>
         <p class="pk-eyebrow">Paquete 01</p>
         <h3>ZEAL <em>Spark</em></h3>
-        <p class="pk-tag">Presencia digital con co-producción audiovisual. Contenido profesional consistente, sin equipo en locación.</p>
+        <p class="pk-tag">Diagnóstico inicial, 12 publicaciones con producción ZEAL en locación, community manager, email marketing y reporte mensual.</p>
         <p class="pk-price">$1.200.000<small>/ mes · mínimo 3 meses</small></p>
         <a class="pk-go" href="#spark">Ver jugada completa ♠</a>
         <div class="corner br">01<small>♠</small></div>
@@ -631,7 +612,7 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
         <div class="corner tl">02<small>♥</small></div>
         <p class="pk-eyebrow">Paquete 02</p>
         <h3>ZEAL <em>Esencial</em></h3>
-        <p class="pk-tag">Marketing activo + producción completa con equipo ZEAL en las instalaciones de Luxe Dental.</p>
+        <p class="pk-tag">Todo lo del paquete Spark, más: 16 publicaciones al mes y traficker para tus medios pagos.</p>
         <p class="pk-price">$1.800.000<small>/ mes · mínimo 3 meses</small></p>
         <a class="pk-go" href="#esencial">Ver jugada completa ♥</a>
         <div class="corner br">02<small>♥</small></div>
@@ -646,8 +627,8 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
     <div class="pkg-head rv">
       <div class="left">
         <p class="eyebrow">♠ Paquete 01 — Zeal Spark</p>
-        <h2>Presencia digital con <em>co-producción.</em></h2>
-        <p class="sub">Diseñado para clínicas que quieren contenido profesional consistente, sin necesidad de tener un equipo de producción en locación cada mes.</p>
+        <h2>La jugada de <em>apertura.</em></h2>
+        <p class="sub">Diagnóstico, producción audiovisual completa con equipo ZEAL en Luxe Dental, community management, email marketing y reporte mensual. El área de marketing operando desde el día 1.</p>
       </div>
       <div class="price-chip">
         <div class="amount">$1.200.000</div>
@@ -658,54 +639,33 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
     <div class="feature-grid">
       <div class="feature rv">
         <span class="suit">♠</span>
-        <h4>Estrategia</h4>
-        <ul>
-          <li>Estrategia de contenido mensual con brief de concepto y mensajes clave</li>
-          <li>Calendario editorial alineado al ciclo de la clínica: temporadas, procedimientos prioritarios</li>
-          <li>Captación de pacientes internacionales</li>
-        </ul>
+        <h4>Diagnóstico inicial</h4>
+        <p class="desc">Antes de crear cualquier contenido, analizamos tu marca, tu competencia y tu comunicación actual. Definimos los mensajes clave y el plan de los primeros 90 días. <b>Sin este paso, cualquier acción de marketing sería disparar sin apuntar.</b></p>
       </div>
       <div class="feature span-2 rv rv-d1">
         <span class="suit">♥</span>
-        <h4>Producción audiovisual — modelo co-producción</h4>
+        <h4>Creación de contenido audiovisual</h4>
+        <p class="desc"><b>12 publicaciones al mes (3 por semana).</b> Trabajamos en tres fases:</p>
         <ul>
-          <li>ZEAL conceptualiza, guioniza y edita. La clínica graba con instrucciones precisas de encuadre, luz y audio</li>
-          <li>Conceptualización de marca y propuesta estética</li>
-          <li>Guiones y storytelling por pieza</li>
-          <li>Dirección ante cámara: cómo transmitir confianza y autoridad médica</li>
-          <li>Post-producción completa: selección de material, edición, hasta 3 correcciones, exportación en todos los formatos</li>
+          <li><b>Pre-producción:</b> definimos el concepto, el guión, los mensajes y el objetivo de cada video. Nada se deja al azar antes del día de grabación.</li>
+          <li><b>Producción:</b> el equipo ZEAL llega a Luxe Dental con cámara, luces y sonido, y ejecuta lo planeado.</li>
+          <li><b>Post-producción:</b> editamos, musicalizamos con tendencias actuales, aplicamos corrección de color y añadimos textos para que cada pieza esté lista para publicar.</li>
         </ul>
       </div>
-      <div class="feature span-2 rv">
+      <div class="feature rv">
         <span class="suit">♦</span>
-        <h4>Entregables mensuales</h4>
-        <ul>
-          <li>12 publicaciones orgánicas (3 por semana)</li>
-          <li>Community management</li>
-          <li>Email marketing — hasta 2 campañas/mes</li>
-          <li>Reporte mensual</li>
-        </ul>
+        <h4>Community manager</h4>
+        <p class="desc">Publicamos el contenido en los días y horarios estratégicos y gestionamos todas las interacciones — comentarios, mensajes y menciones — siguiendo los estándares de comunicación de Luxe Dental. <b>Cada persona que interactúe con el perfil siente que hay alguien real y coherente detrás.</b></p>
       </div>
       <div class="feature rv rv-d1">
         <span class="suit">♣</span>
-        <h4>Para quién es</h4>
-        <ul>
-          <li>Clínicas que quieren marca construida y comunidad gestionada</li>
-          <li>Sin la logística de un rodaje mensual en locación</li>
-        </ul>
+        <h4>Email marketing</h4>
+        <p class="desc">Campañas segmentadas para mantener la marca presente en la mente de pacientes actuales y potenciales. Comunicamos novedades, procedimientos y contenido de valor. <b>No es spam — es comunicación con propósito.</b></p>
       </div>
-    </div>
-
-    <div class="not-included rv">
-      <b>No incluye</b>
-      Rodaje con equipo ZEAL en locación · gestión de pauta · SEO · más de 1 red. Disponibles como add-ons o en el paquete Esencial.
-    </div>
-
-    <div class="real-argument rv">
-      <span class="ace">A♠</span>
-      <div>
-        <h5>El argumento real</h5>
-        <p>Un editor freelance para los videos cuesta entre <b>$500K y $1.2M</b> — sin estrategia, sin comunidad gestionada, sin marca construida. Acá tienes <b>todo por $1.2M.</b></p>
+      <div class="feature rv rv-d2">
+        <span class="suit">♠</span>
+        <h4>Reporte mensual</h4>
+        <p class="desc">En la última semana de cada mes: métricas comparadas con el mes anterior, formatos que mejor funcionaron, análisis de competencia y recomendaciones para el mes siguiente. <b>No solo datos — la base para tomar mejores decisiones.</b></p>
       </div>
     </div>
   </div>
@@ -717,8 +677,8 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
     <div class="pkg-head rv">
       <div class="left">
         <p class="eyebrow">♥ Paquete 02 — Zeal Esencial</p>
-        <h2>Marketing activo + producción <em>en locación.</em></h2>
-        <p class="sub">Para clínicas que quieren delegar completamente su marketing con producción audiovisual ejecutada por el equipo de ZEAL en las instalaciones de Luxe Dental.</p>
+        <h2>Todo Spark, <em>más potencia.</em></h2>
+        <p class="sub">Para clínicas que quieren mayor frecuencia de contenido y medios pagos gestionados estratégicamente, todo sobre la misma base del paquete Spark.</p>
       </div>
       <div class="price-chip">
         <div class="amount">$1.800.000</div>
@@ -726,64 +686,30 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
       </div>
     </div>
 
-    <div class="feature-grid">
-      <div class="feature span-2 rv">
-        <span class="suit">♠</span>
-        <h4>Estrategia</h4>
-        <ul>
-          <li>Diagnóstico inicial + estrategia de marca (Mes 1): posicionamiento, mensajes clave, arquitectura de comunicación y plan de 90 días. Entregable ejecutivo</li>
-          <li>Estrategia de contenido mensual + 1 sesión estratégica/mes</li>
-        </ul>
-      </div>
-      <div class="feature rv rv-d1">
-        <span class="suit">♥</span>
-        <h4>Pre-producción</h4>
-        <ul>
-          <li>Conceptualización y propuesta estética</li>
-          <li>Guión y storytelling</li>
-          <li>Dirección ante cámara</li>
-        </ul>
-      </div>
-      <div class="feature rv">
-        <span class="suit">♦</span>
-        <h4>Producción en locación</h4>
-        <ul>
-          <li>Equipo técnico propio: cámara, luces, sonido</li>
-          <li>Rodaje en las instalaciones de Luxe Dental</li>
-        </ul>
-      </div>
-      <div class="feature rv rv-d1">
-        <span class="suit">♣</span>
-        <h4>Post-producción</h4>
-        <ul>
-          <li>Edición profesional</li>
-          <li>Aprobación con máx. 3 correcciones</li>
-          <li>Exportación en todos los formatos</li>
-        </ul>
-      </div>
-      <div class="feature rv rv-d2">
-        <span class="suit">♠</span>
-        <h4>Entregables mensuales</h4>
-        <ul>
-          <li>16 publicaciones orgánicas (4 por semana)</li>
-          <li>Community management</li>
-          <li>Email marketing — hasta 2 campañas/mes</li>
-          <li>Traficker — gestión de pauta en 1 plataforma (la inversión publicitaria siempre es del cliente)</li>
-          <li>Reporte mensual de resultados</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="not-included rv">
-      <b>No incluye</b>
-      SEO · CRM avanzado · más de 2 redes · servicios extra (dron, video institucional, fotografía de producto). Disponibles como add-ons.
-    </div>
-
-    <div class="real-argument rv">
-      <span class="ace">A♥</span>
+    <div class="plus-banner rv">
+      <span class="plus">ż+</span>
       <div>
-        <h5>El argumento real</h5>
-        <p>Contratar solo un community manager en nómina cuesta <b>$3M–$4.5M con prestaciones</b> — sin producción, sin estrategia, sin diseño. Acá tienes <b>el área completa operando desde el día 1.</b></p>
+        <h4>Todo lo del paquete Spark, más:</h4>
+        <div class="chips">
+          <span>Diagnóstico inicial</span>
+          <span>Contenido audiovisual ZEAL</span>
+          <span>Community manager</span>
+          <span>Email marketing</span>
+          <span>Reporte mensual</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid two">
+      <div class="feature rv">
+        <span class="suit">♥</span>
+        <h4>16 publicaciones al mes (4 por semana)</h4>
+        <p class="desc">Mayor frecuencia de contenido para mantener presencia consistente y <b>acelerar el crecimiento orgánico.</b></p>
+      </div>
+      <div class="feature rv rv-d1">
+        <span class="suit">♦</span>
+        <h4>Traficker</h4>
+        <p class="desc">Gestión de la inversión en medios pagos. Creamos, monitoreamos y optimizamos las pautas activas para que el presupuesto publicitario rinda al máximo. <b>La inversión publicitaria es siempre del cliente</b> — ZEAL se encarga de la gestión estratégica y la optimización.</p>
       </div>
     </div>
   </div>
@@ -796,15 +722,10 @@ footer p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:va
   <div class="suit-divider rv rv-d2">♠ ♥ ♦ ♣</div>
 
   <div class="rules-grid">
-    <div class="rule rv"><span class="n">1</span><p><b>Pago anticipado,</b> antes de iniciar operación cada mes.</p></div>
-    <div class="rule rv rv-d1"><span class="n">2</span><p><b>Mínimo 3 meses</b> de contrato.</p></div>
-    <div class="rule rv rv-d2"><span class="n">3</span><p>La pauta publicitaria es siempre <b>presupuesto aparte del cliente.</b></p></div>
-    <div class="rule rv"><span class="n">4</span><p>Máximo <b>3 rondas de corrección</b> por entrega audiovisual.</p></div>
-    <div class="rule rv rv-d1"><span class="n">5</span><p>Servicios extra se <b>cotizan y aprueban por escrito</b> antes de ejecutarse.</p></div>
-    <div class="rule rule-wild rv rv-d2">
-      <span class="joker">ż★</span>
-      <p>El diagnóstico inicial tiene un valor de <b>$1.500.000, descontable del primer mes</b> si contratan dentro de los 30 días siguientes. Esa es la carta comodín.</p>
-    </div>
+    <div class="rule rv"><span class="n">1</span><p><b>Pago en dos cuotas:</b> 50% al inicio del mes y 50% a la quincena.</p></div>
+    <div class="rule rv rv-d1"><span class="n">2</span><p>La pauta publicitaria es siempre <b>presupuesto aparte del cliente.</b></p></div>
+    <div class="rule rv rv-d2"><span class="n">3</span><p>Máximo <b>3 rondas de corrección</b> por entrega audiovisual.</p></div>
+    <div class="rule rv rv-d3"><span class="n">4</span><p>Servicios extra se <b>cotizan y aprueban por escrito</b> antes de ejecutarse.</p></div>
   </div>
 </section>
 
